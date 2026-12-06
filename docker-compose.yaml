@@ -21,12 +21,19 @@ services:
     image: ghcr.io/drndos/openspoolman:latest
     container_name: openspoolman_1
     restart: unless-stopped
+    user: "0:0"
     env_file:
       - .env.printer1
     environment:
       TZ: Asia/Taipei
       SPOOLMAN_BASE_URL: http://spoolman:8000
       OPENSPOOLMAN_BASE_URL: https://openspoolman.local/
+      AUTO_SPEND: "True"
+      TRACK_LAYER_USAGE: "True"
+    volumes:
+      - ${DATA_DIR}/openspoolman_1/data:/home/app/data
+      - ${DATA_DIR}/openspoolman_1/prints:/home/app/static/prints
+      - ${DATA_DIR}/openspoolman_1/logs:/home/app/logs
     depends_on:
       - spoolman
     ports:
@@ -39,12 +46,19 @@ services:
     image: ghcr.io/drndos/openspoolman:latest
     container_name: openspoolman_2
     restart: unless-stopped
+    user: "0:0"
     env_file:
       - .env.printer2
     environment:
       TZ: Asia/Taipei
       SPOOLMAN_BASE_URL: http://spoolman:8000
       OPENSPOOLMAN_BASE_URL: https://openspoolman.local/
+      AUTO_SPEND: "True"
+      TRACK_LAYER_USAGE: "True"
+    volumes:
+      - ${DATA_DIR}/openspoolman_2/data:/home/app/data
+      - ${DATA_DIR}/openspoolman_2/prints:/home/app/static/prints
+      - ${DATA_DIR}/openspoolman_2/logs:/home/app/logs
     depends_on:
       - spoolman
     ports:

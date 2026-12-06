@@ -28,9 +28,15 @@ https://spoolman.local {
 https://openspoolman.local {
     import long-local-certs
     root * /srv
-    templates
-    file_server
-    try_files {path} /index.html
+    @env path *.env *.env.* /.env*
+    handle @env {
+        respond 404
+    }
+    handle {
+        try_files {path} /index.html
+        templates
+        file_server
+    }
     log {
         output stdout
         format console

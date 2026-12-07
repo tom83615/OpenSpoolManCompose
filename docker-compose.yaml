@@ -18,7 +18,7 @@ services:
         max-file: "3"
 
   openspoolman_1:
-    image: ghcr.io/drndos/openspoolman:latest
+    image: ghcr.io/drndos/openspoolman:dev
     container_name: openspoolman_1
     restart: unless-stopped
     user: "0:0"
@@ -43,7 +43,7 @@ services:
     logging: *logging-config
 
   openspoolman_2:
-    image: ghcr.io/drndos/openspoolman:latest
+    image: ghcr.io/drndos/openspoolman:dev
     container_name: openspoolman_2
     restart: unless-stopped
     user: "0:0"
